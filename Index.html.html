@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Biryani Order</title>
+
+  <style>
+    body{
+      font-family:Arial;
+      text-align:center;
+      background:#f5f5f5;
+      margin-top:40px;
+    }
+
+    .box{
+      width:320px;
+      margin:auto;
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    input,select,button{
+      width:90%;
+      padding:12px;
+      margin-top:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+
+    button{
+      background:black;
+      color:white;
+      border:none;
+      cursor:pointer;
+    }
+
+    #status{
+      margin-top:15px;
+      font-weight:bold;
+      color:red;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <h2>Chicken Biryani</h2>
+  <p>Price: ₹120</p>
+
+  <input
+    type="text"
+    id="name"
+    placeholder="Enter Name"
+  >
+  <input
+  type="text"
+  id="location"
+  placeholder="Enter your location \ex-balisahi">
+
+  <!-- Quantity -->
+  <select id="qty">
+    <option value="1">1 Plate</option>
+    <option value="2">2 Plates</option>
+    <option value="3">3 Plates</option>
+    <option value="4">4 Plates</option>
+    <option value="5">5 Plates</option>
+  </select>
+
+  <button onclick="orderNow()" id="orderBtn">
+    Order Now
+  </button>
+
+  <button onclick="toggleStock()">
+    Owner: Out Of Stock
+  </button>
+  <h3 id="left"></h3>
+  <h3 id="status"></h3>
+
+</div>
+
+<script>
+
+let available = true;
+
+function generateToken(){
+  return "FD" +
+    Math.floor(1000 + Math.random()*9000);
+}
+
+function orderNow(){
+
+  if(!available){
+
+    document.getElementById("status")
+    .innerHTML =
+    "❌ Biryani Not Available";
+
+    return;
+  }
+
+  let name =
+    document.getElementById("name").value;
+    let location =
+    document.getElementById("location").value;
+
+  let qty =
+    document.getElementById("qty").value;
+
+  let total =
+    qty * 120;
+
+  let token =
+    generateToken();
+
+  let message =
+    "🍛 New Order\n\n" +
+    "👤 Name: " + name + "\n" +
+    "🍽️ Quantity: " + qty + "\n" +
+    "💰 Total: ₹" + total + "\n" +
+    "🎫 Token: " + token;
+
+  let phone = "919124966517";
+
+  let url =
+    "https://wa.me/" + phone +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(url);
+
+  document.getElementById("status")
+  .innerHTML =
+    "✅ Order Sent | Token: " + token;
+}
+
+function toggleStock(){
+
+  available = false;
+
+  document.getElementById("status")
+  .innerHTML =
+    "❌ Biryani Out Of Stock";
+
+  document.getElementById("orderBtn")
+  .disabled = true;
+
+  document.getElementById("orderBtn")
+  .style.background = "gray";
+}
+
+</script>
+
+</body>
+</html>
